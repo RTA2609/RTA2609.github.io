@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Apricup</title>
+<meta name="claude:search" content="A demo menu page for a made-up café, in Arabic and English. Visitors browse drinks, breakfast and sweets with prices, add items to an order, check opening hours, and send the order as a ready WhatsApp message. Bright apricot poster look with a drawn glass of coffee. Also known as a digital menu, QR menu or café landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="نموذج منيو لقهوة تجريبية: أسعار، ساعات دوام، وطلب على الواتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--apricot:#ffad55;--plum:#3d0f2b;--hot:#d9144f;--blush:#ffe3ea;--line:#ecd3da;--wa:#0b7a43}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:#fff;color:var(--plum);font:16px/1.6 Almarai,Tahoma,sans-serif;overflow-x:clip}
+body.has-order{padding-bottom:84px}
+h1,h2{font-family:Lalezar,Tahoma,sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,8vw,84px)}
+h2{font-size:clamp(34px,5vw,48px)}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:8px}
+.band{padding-inline:max(5vw,16px)}
+.in{max-width:1120px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:14px;font-weight:800;text-decoration:none;background:var(--plum);color:#fff}
+
+.demo{background:var(--plum);color:#fff;font-size:14px;text-align:center;padding-block:9px}
+.hero{background:var(--apricot);overflow:clip}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
+.top b{font:400 26px/1 Lalezar,Tahoma,sans-serif}
+.lang{min-height:44px;padding:0 18px;border:2px solid var(--plum);border-radius:12px;font-weight:800}
+.hero .in.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:end}
+.say{padding-block:32px 64px;align-self:center}
+.say p{font-size:18px;max-width:34ch;margin-block:14px 22px}
+.open{display:inline-flex;align-items:center;gap:9px;font-weight:800;margin-bottom:14px}
+.open i{width:12px;height:12px;border-radius:50%;background:var(--wa)}
+.open.shut i{background:var(--hot)}
+.art{display:block;width:100%;height:auto;margin-bottom:-2px;overflow:visible}
+
+.tabs{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--line)}
+.tabs .in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;min-height:54px;display:flex;align-items:center;padding-inline:14px;text-decoration:none;font-weight:800}
+.tabs a:hover{color:var(--hot)}
+.menu{padding-block:44px 56px}
+.cat+.cat{margin-top:48px}
+.items{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.items li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding-block:14px;border-bottom:1px solid var(--line)}
+.items svg{width:64px;height:72px;display:block}
+.items h3{font-size:17px;font-weight:800;margin:0;line-height:1.35}
+.items p{font-size:14px;line-height:1.5;color:#6d4459}
+.items .pr{font-weight:800;color:var(--hot);white-space:nowrap}
+.qty{display:flex;align-items:center;background:var(--blush);border-radius:14px}
+.qty button{width:44px;height:44px;font-size:22px;font-weight:700;line-height:1}
+.qty b{min-width:18px;text-align:center}
+
+.order{background:var(--blush);padding-block:52px}
+.order .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+fieldset{border:0;padding:0;margin:20px 0}
+legend,.lab{font-weight:800;padding:0;margin-bottom:8px;display:block}
+.how{display:flex;flex-wrap:wrap;gap:8px}
+.how label{position:relative}
+.how input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.how span{display:flex;align-items:center;min-height:46px;padding-inline:18px;border-radius:12px;background:#fff;font-weight:700}
+.how input:checked+span{background:var(--plum);color:#fff}
+.how input:focus-visible+span{outline:3px solid var(--hot);outline-offset:2px}
+textarea{width:100%;font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;resize:vertical}
+.chat{background:#fff;border-radius:20px;padding:20px}
+.bubble{background:#d8f8cd;color:#12301c;border-radius:16px 4px 16px 16px;padding:14px 16px;white-space:pre-line;margin-block:10px 16px;overflow-wrap:anywhere}
+.chat .btn{width:100%;background:var(--wa)}
+.chat small{display:block;font-size:14px;margin-top:10px;color:#6d4459}
+
+.visit{background:var(--plum);color:#fff;padding-block:56px}
+.visit .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.visit dl{margin:18px 0 0}
+.visit dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #6a3452}
+.visit dl .now{color:var(--apricot);font-weight:800}
+.visit dd{margin:0}
+.visit p{margin-block:16px 22px;max-width:44ch}
+.visit .btn{background:var(--apricot);color:var(--plum)}
+footer{background:var(--apricot);padding-block:26px;font-size:15px}
+
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:5;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line)}
+.bar[hidden]{display:none}
+.bar .btn{width:100%;max-width:1120px;margin-inline:auto;display:flex;justify-content:space-between;background:var(--hot)}
+
+@media(max-width:760px){
+.hero .in.main,.order .in,.visit .in,.items{grid-template-columns:minmax(0,1fr)}
+.hero .in.main{gap:0}
+.say{padding-block:18px 8px}
+.art{max-height:46vh}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo band" data-en="Demo: a made-up café that shows what your page could look like.">نموذج تجريبي: قهوة غير حقيقية، لتشوفوا كيف ممكن تكون صفحتكم.</div>
+
+<header class="hero band">
+  <div class="in top"><b>Apricup</b><button class="lang" id="lang" lang="en">English</button></div>
+  <div class="in main">
+    <div class="say">
+      <div class="open" id="open"><i></i><span></span></div>
+      <h1 data-en="Coffee, breakfast and something sweet">قهوة وفطور وشي حلو</h1>
+      <p data-en="Choose from the menu and your order reaches us on WhatsApp, ready to make.">اختاروا من المنيو، وطلبكم بوصلنا على الواتساب جاهز للتحضير.</p>
+      <a class="btn" href="#menu" data-en="See the menu">شوفوا المنيو</a>
+    </div>
+    <svg class="art" viewBox="0 0 560 480" role="img" aria-label="كاسة قهوة باردة وحبات مشمش على طاولة">
+      <defs>
+        <linearGradient id="cof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1e2"/><stop offset=".32" stop-color="#e9b98b"/><stop offset=".62" stop-color="#8a4526"/><stop offset="1" stop-color="#451a14"/></linearGradient>
+        <linearGradient id="ap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc05e"/><stop offset="1" stop-color="#f4702f"/></linearGradient>
+        <clipPath id="gl"><path d="M196 96H386L364 402Q362 418 346 418H236Q220 418 218 402Z"/></clipPath>
+        <clipPath id="a1"><circle cx="122" cy="366" r="66"/></clipPath>
+        <clipPath id="a2"><circle cx="462" cy="352" r="80"/></clipPath>
+      </defs>
+      <circle cx="300" cy="226" r="214" fill="#ffd08f"/>
+      <rect x="-2000" y="410" width="4600" height="90" fill="#d9144f"/>
+      <path d="M60 428H560L620 446H100Z" fill="#a80c3b"/>
+      <g clip-path="url(#gl)">
+        <rect x="180" y="96" width="220" height="330" fill="#fff" opacity=".55"/>
+        <rect x="180" y="138" width="220" height="290" fill="url(#cof)"/>
+        <g fill="#fff" opacity=".42"><rect x="222" y="122" width="62" height="58" rx="10" transform="rotate(-14 253 151)"/><rect x="300" y="130" width="60" height="56" rx="10" transform="rotate(16 330 158)"/><rect x="250" y="190" width="58" height="54" rx="10" transform="rotate(24 279 217)"/></g>
+        <path d="M180 210Q230 250 262 236T330 262T400 238V280Q340 300 300 282T180 262Z" fill="#fff1e2" opacity=".45"/>
+        <path d="M344 96H386L364 418H322Z" fill="#3d0f2b" opacity=".16"/>
+        <path d="M212 96H232L246 418H230Z" fill="#fff" opacity=".5"/>
+      </g>
+      <path d="M196 96H386L364 402Q362 418 346 418H236Q220 418 218 402Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M318 150L352 8" stroke="#d9144f" stroke-width="15" stroke-linecap="round"/><path d="M322 150L356 8" stroke="#fff" stroke-width="4" stroke-dasharray="16 16"/>
+      <g><circle cx="122" cy="366" r="66" fill="url(#ap)"/><g clip-path="url(#a1)"><circle cx="100" cy="342" r="82" fill="#ffd27a" opacity=".45"/><path d="M128 298Q88 362 132 434" fill="none" stroke="#c94a22" stroke-width="5"/></g><path d="M126 304Q132 284 146 276" fill="none" stroke="#3d0f2b" stroke-width="7" stroke-linecap="round"/><path d="M140 284Q168 244 214 262Q190 302 140 284Z" fill="#2f8a4c"/><path d="M142 283Q176 272 208 263" stroke="#1c5f33" stroke-width="3" fill="none"/></g>
+      <g><circle cx="462" cy="352" r="80" fill="url(#ap)"/><circle cx="462" cy="352" r="66" fill="#ffd27a"/><g clip-path="url(#a2)"><path d="M400 300Q470 250 540 340V420Q500 300 400 300Z" fill="#fff" opacity=".22"/></g><ellipse cx="462" cy="356" rx="27" ry="34" fill="#8a4526"/><path d="M452 334Q442 356 454 380" stroke="#c47a4c" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+    </svg>
+  </div>
+</header>
+
+<nav class="tabs band"><div class="in" id="tabs"></div></nav>
+<main class="menu band" id="menu"><div class="in" id="cats"></div></main>
+
+<section class="order band" id="order"><div class="in">
+  <div>
+    <h2 data-en="Your order">طلبكم</h2>
+    <fieldset><legend data-en="How would you like it?">كيف بتحبوا تستلموه؟</legend>
+      <div class="how">
+        <label><input type="radio" name="how" id="how0" value="0" checked><span data-en="Pick up">استلام من المحل</span></label>
+        <label><input type="radio" name="how" id="how1" value="1"><span data-en="At the table">على الطاولة</span></label>
+        <label><input type="radio" name="how" id="how2" value="2"><span data-en="Delivery">توصيل</span></label>
+      </div></fieldset>
+    <label class="lab" for="note" data-en="Any note?">ملاحظة على الطلب؟</label>
+    <textarea id="note" rows="2" maxlength="200"></textarea>
+  </div>
+  <div class="chat">
+    <b data-en="The message that reaches the café">الرسالة اللي بتوصل للمحل</b>
+    <div class="bubble" id="msg" aria-live="polite"></div>
+    <a class="btn" id="send" href="https://wa.me/" target="_blank" rel="noopener" data-en="Send on WhatsApp">ابعتوا الطلب على الواتساب</a>
+    <small data-en="In this demo WhatsApp asks you who to send it to. On a real page it goes straight to the shop’s number.">بهذا النموذج الواتساب بسألكم لمين تبعتوا. بالصفحة الحقيقية الطلب بروح مباشرة لرقم المحل.</small>
+  </div>
+</div></section>
+
+<section class="visit band"><div class="in">
+  <div><h2 data-en="Opening hours">ساعات الدوام</h2><dl id="hours"></dl></div>
+  <div><h2 data-en="Where to find us">وين محلنا</h2>
+    <p data-en="Downtown Irbid. This is a sample address; on a real page the button opens your shop’s exact spot.">وسط البلد، إربد. العنوان تجريبي، وبالصفحة الحقيقية الزر بفتح موقع محلكم بالضبط.</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Downtown+Irbid+Jordan" data-en="Open in Google Maps">افتحوا الموقع على خرائط جوجل</a></div>
+</div></section>
+<footer class="band"><div class="in" data-en="Demo page. The café, menu and prices are made up.">صفحة نموذج. القهوة والمنيو والأسعار للعرض فقط.</div></footer>
+<div class="bar" id="bar" hidden><a class="btn" href="#order"><span id="barN"></span><span id="barT"></span></a></div>
+
+<script>
+{
+// ---- Edit these for a real shop ----
+const PHONE = '';  // shop's WhatsApp number, digits only with country code, e.g. 9627XXXXXXXX
+const SHOP = ['Apricup', 'Apricup'];
+// Opening and closing hour for Sunday to Saturday (24 = midnight)
+const HOURS = [[8,23],[8,23],[8,23],[8,23],[8,24],[14,24],[8,23]];
+// Item: id, [Arabic, English], [description], price in JOD, shape, layers from top to bottom [colour, share]
+const MENU = [
+  {id:'cold', name:['قهوة باردة','Iced coffee'], items:[
+    ['apr',['آيس لاتيه مشمش','Iced apricot latte'],['إسبريسو، حليب، ومربى مشمش','Espresso, milk and apricot jam'],2.5,'glass',[['#8a4526',30],['#f3dcc2',45],['#ff9a3c',25]]],
+    ['ice',['آيس لاتيه','Iced latte'],['إسبريسو وحليب بارد','Espresso over cold milk'],2,'glass',[['#8a4526',40],['#f3dcc2',60]]],
+    ['mocha',['آيس موكا','Iced mocha'],['إسبريسو، حليب، وشوكولاتة','Espresso, milk and chocolate'],2.5,'glass',[['#fff',18],['#a5673f',50],['#4a1f16',32]]],
+    ['lem',['ليمون ونعنع','Lemon and mint'],['ليمون طازج ونعنع مثلج','Fresh lemon, mint and ice'],1.75,'glass',[['#cfe37a',45],['#f5ee9b',55]]]]},
+  {id:'hot', name:['مشروبات ساخنة','Hot drinks'], items:[
+    ['turk',['قهوة تركية','Turkish coffee'],['سادة، وسط، أو حلوة','Plain, medium or sweet'],1,'cup',[['#b27a4b',22],['#451a14',78]]],
+    ['cap',['كابتشينو','Cappuccino'],['إسبريسو ورغوة حليب','Espresso and milk foam'],1.75,'cup',[['#fff6ea',45],['#a5673f',55]]],
+    ['tea',['شاي بالميرمية','Tea with sage'],['إبريق صغير لشخصين','A small pot for two'],1.25,'cup',[['#c4521d',100]]],
+    ['choc',['شوكولاتة ساخنة','Hot chocolate'],['شوكولاتة داكنة وحليب','Dark chocolate and milk'],2,'cup',[['#fff',25],['#5d2a1c',75]]]]},
+  {id:'food', name:['فطور وحلو','Breakfast and sweets'], items:[
+    ['zaat',['منقوشة زعتر','Zaatar manousheh'],['زعتر بلدي وزيت زيتون','Local zaatar and olive oil'],0.75,'round',['#6f7d2c','#cfae3e']],
+    ['chee',['منقوشة جبنة','Cheese manousheh'],['جبنة عكاوي وحبة بركة','Akkawi cheese and nigella seed'],1.25,'round',['#fff3cf','#3d0f2b']],
+    ['cake',['كيكة المشمش','Apricot cake'],['كيكة لوز مع مشمش','Almond cake with apricot'],2,'slice',[['#ff9a3c',22],['#f6d08b',30],['#fff6ea',14],['#f6d08b',34]]],
+    ['brow',['براونيز','Brownie'],['شوكولاتة وجوز','Chocolate and walnuts'],1.5,'slice',[['#7a3a22',20],['#451a14',80]]]]}
+];
+const T = {
+  how:[['استلام من المحل','على الطاولة','توصيل'],['Pick up','At the table','Delivery']],
+  days:[['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']]
+};
+// ------------------------------------
+
+const $ = i => document.getElementById(i);
+const all = MENU.flatMap(c => c.items);
+let en = 0, cart = {};
+try { en = localStorage.getItem('cafe-lang') === 'en' ? 1 : 0; } catch {}
+const num = (n, d = 0) => n.toLocaleString(en ? 'en-US' : 'ar-EG', {minimumFractionDigits:d, maximumFractionDigits:d});
+const jod = n => num(n, 2) + (en ? ' JOD' : ' دينار');
+
+let clip = 0;
+const layers = (list, top, height) => list.map(([c, share]) => {
+  const h = height * share / 100, r = `<rect x="0" y="${top}" width="64" height="${h + 1}" fill="${c}"/>`;
+  top += h; return r;
+}).join('');
+const pic = (shape, data) => {
+  const id = 'c' + clip++;
+  if (shape === 'round') return `<svg viewBox="0 0 64 72" aria-hidden="true"><circle cx="32" cy="38" r="29" fill="#d98a3d"/><circle cx="32" cy="36" r="28" fill="#f0b566"/><circle cx="32" cy="36" r="22" fill="${data[0]}"/>${[[22,28],[36,24],[44,36],[30,38],[20,42],[38,48],[28,51]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="${data[1]}"/>`).join('')}</svg>`;
+  const s = {glass:['M12 8H52L47 66H17Z', 16, 50], cup:['M8 24H50V44Q50 62 29 62T8 44Z', 28, 34], slice:['M6 26L58 18V56H6Z', 18, 38]}[shape];
+  return `<svg viewBox="0 0 64 72" aria-hidden="true"><clipPath id="${id}"><path d="${s[0]}"/></clipPath>${shape === 'cup' ? '<path d="M49 30H54Q61 30 61 38T48 48" fill="none" stroke="#d9144f" stroke-width="5"/>' : ''}<g clip-path="url(#${id})"><rect width="64" height="72" fill="#ffe3ea"/>${layers(data, s[1], s[2])}<rect x="40" width="24" height="72" fill="#3d0f2b" opacity=".12"/></g>${shape === 'slice' ? '' : `<path d="${s[0]}" fill="none" stroke="#d9144f" stroke-width="2.5" stroke-linejoin="round"/>`}</svg>`;
+};
+
+const drawMenu = () => {
+  $('tabs').innerHTML = MENU.map(c => `<a href="#${c.id}">${c.name[en]}</a>`).join('');
+  $('cats').innerHTML = MENU.map(c => `<section class="cat" id="${c.id}"><h2>${c.name[en]}</h2><ul class="items">${c.items.map(([id, n, d, p, shape, data]) =>
+    `<li>${pic(shape, data)}<div><h3>${n[en]}</h3><p>${d[en]}</p><span class="pr">${jod(p)}</span></div><div class="qty" data-id="${id}"></div></li>`).join('')}</ul></section>`).join('');
+  all.forEach(i => drawQty(i[0]));
+};
+const drawQty = id => {
+  const box = document.querySelector(`[data-id="${id}"]`), n = cart[id] || 0, name = all.find(i => i[0] === id)[1][en];
+  box.innerHTML = (n ? `<button data-d="-1" aria-label="${en ? 'Remove one' : 'نقّص'} ${name}">−</button><b>${num(n)}</b>` : '') + `<button data-d="1" aria-label="${en ? 'Add' : 'ضيف'} ${name}">+</button>`;
+};
+const drawOrder = () => {
+  const rows = all.filter(i => cart[i[0]]);
+  const total = rows.reduce((s, i) => s + i[3] * cart[i[0]], 0), count = rows.reduce((s, i) => s + cart[i[0]], 0);
+  const how = T.how[en][+document.querySelector('[name=how]:checked').value], note = $('note').value.trim();
+  const lines = rows.map(i => `${num(cart[i[0]])} × ${i[1][en]}: ${jod(i[3] * cart[i[0]])}`);
+  const text = en
+    ? [`Hello ${SHOP[1]}, I’d like to order:`, ...lines, `Total: ${jod(total)}`, how, note && `Note: ${note}`]
+    : [`مرحبا ${SHOP[0]}، بدي أطلب:`, ...lines, `المجموع: ${jod(total)}`, how, note && `ملاحظة: ${note}`];
+  const msg = count ? text.filter(Boolean).join('\n') : (en ? 'Add something from the menu and the message writes itself here.' : 'ضيفوا شي من المنيو، والرسالة بتنكتب هون لحالها.');
+  $('msg').textContent = msg;
+  $('send').hidden = !count;
+  $('send').style.display = count ? '' : 'none';
+  $('send').href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+  $('bar').hidden = !count;
+  document.body.classList.toggle('has-order', !!count);
+  $('barN').textContent = (en ? 'Review your order: ' : 'راجعوا الطلب: ') + num(count);
+  $('barT').textContent = jod(total);
+};
+const drawHours = () => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Amman', weekday:'short', hour:'numeric', hourCycle:'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
+  const day = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), h = +p.hour, [a, b] = HOURS[day], on = h >= a && h < b;
+  const clock = x => x === 24 ? (en ? 'midnight' : '١٢ منتصف الليل') : num(x % 12 || 12) + (en ? (x < 12 ? ' am' : ' pm') : (x < 12 ? ' صباحًا' : x < 17 ? ' ظهرًا' : ' مساءً'));
+  $('open').classList.toggle('shut', !on);
+  $('open').lastElementChild.textContent = on ? (en ? `Open now, until ${clock(b)}` : `فاتحين هلأ، لغاية ${clock(b)}`) : (en ? 'Closed right now' : 'مسكرين هلأ');
+  $('hours').innerHTML = HOURS.map(([a, b], i) => `<div${i === day ? ' class="now"' : ''}><dt>${T.days[en][i]}</dt><dd>${clock(a)} – ${clock(b)}</dd></div>`).join('');
+};
+const fixed = [...document.querySelectorAll('[data-en]')].map(e => [e, e.textContent, e.dataset.en]);
+const draw = () => {
+  document.documentElement.lang = en ? 'en' : 'ar';
+  document.documentElement.dir = en ? 'ltr' : 'rtl';
+  fixed.forEach(([e, a, b]) => e.textContent = en ? b : a);
+  $('lang').textContent = en ? 'العربية' : 'English';
+  $('lang').lang = en ? 'ar' : 'en';
+  drawMenu(); drawHours(); drawOrder();
+};
+$('lang').onclick = () => { en = 1 - en; try { localStorage.setItem('cafe-lang', en ? 'en' : 'ar'); } catch {} draw(); };
+$('cats').onclick = e => {
+  const b = e.target.closest('[data-d]'); if (!b) return;
+  const id = b.parentElement.dataset.id, d = b.dataset.d;
+  cart[id] = Math.max(0, Math.min(20, (cart[id] || 0) + +d));
+  drawQty(id); drawOrder();
+  (document.querySelector(`[data-id="${id}"] [data-d="${d}"]`) || document.querySelector(`[data-id="${id}"] button`)).focus({preventScroll:true});
+};
+$('order').addEventListener('input', drawOrder);
+setInterval(drawHours, 60000);
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({cart, note:$('note').value}));
+const start = s => { cart = s?.cart || {apr:2, zaat:1}; $('note').value = s?.note || ''; draw(); };
+hot?.ready ? hot.ready(start) : start(hot?.data);
+}
+</script>
+</body>
+</html>
